@@ -31,6 +31,12 @@ html,body{margin:0;background:transparent;font-family:var(--body);color:var(--wh
 .tarjeta{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 8px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
 .tarjeta strong{display:block;font-size:13px;margin-bottom:2px}
 .ln{color:var(--celeste)}
+.prox{display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.2);padding-top:6px}
+.prox .h{font-size:12px;font-weight:700;color:var(--celeste)}
+.lista{display:flex;flex-direction:column;gap:3px;max-height:70px;overflow-y:auto}
+.fila{font-size:13px;display:flex;gap:6px;flex-wrap:wrap}
+.fila .d{color:var(--celeste);white-space:nowrap}
+.prox .none{padding-top:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -46,6 +52,10 @@ html,body{margin:0;background:transparent;font-family:var(--body);color:var(--wh
   </div>
   <div class="names" id="names"></div>
   <div class="info" id="info"></div>
+  <div class="prox">
+    <div class="h">Próximos</div>
+    <div class="lista" id="upcoming"></div>
+  </div>
 </div>
 
 <script>
@@ -82,6 +92,10 @@ function render() {
     ['aviso', 'recomendacion', 'contacto'].forEach(k => { if (e[k]) t.append(el('div', 'ln', e[k])); });
     info.append(t);
   });
+  const prox = entries.filter(e => e.fecha > TODAY).sort((a, b) => a.fecha.localeCompare(b.fecha) || a.equipo.localeCompare(b.equipo, 'es'));
+  const up = $('upcoming'); up.textContent = '';
+  if (!prox.length) up.append(el('p', 'none', 'No hay equipos programados.'));
+  prox.forEach(e => { const f = el('div', 'fila'); f.append(el('span', 'd', fmtCorto(e.fecha)), el('span', '', e.equipo)); up.append(f); });
 }
 
 // Mantiene "hoy" al día si la página queda abierta de un día para otro.
