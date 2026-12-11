@@ -60,6 +60,7 @@ details .list{margin-top:10px}
 .past{border-left-color:var(--line)}
 .cuerpo{display:flex;flex-direction:column;gap:2px;min-width:0}
 .detalle{font-size:13px;color:var(--gray);overflow-wrap:anywhere}
+.hoy-list .detalle{color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -106,6 +107,8 @@ details .list{margin-top:10px}
 const DATA = [
   // { equipo: "Equipo Ventas", fecha: "2026-12-15" },
   { equipo: "Centro de Contacto", fecha: "2026-12-10", aviso: "Horario especial de 7:00 a 16:00", recomendacion: "Hacer trámites antes de las 16:00", contacto: "Emergencias: diana.yoc@grupopdc.com" },
+  { equipo: "Gestión Humana", fecha: "2026-12-17", aviso: "Fuera todo el día", contacto: "Emergencias: Pedro Luis Marroquin" },
+  { equipo: "Centro de Digitación", fecha: "2026-12-11", aviso: "Fuera todo el día", contacto: "Soporte: soporte.marcasbrands@grupopdc.com" },
 ];
 const TZ = 'America/Guatemala';
 const $ = id => document.getElementById(id);
