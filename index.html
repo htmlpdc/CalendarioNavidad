@@ -15,20 +15,28 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:transparent;font-family:var(--body);color:var(--white)}
-.box{height:100%;background:var(--navy);border-top:4px solid var(--orange);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+html,body{margin:0;background:transparent;font-family:var(--body);color:var(--white)}
+.box{background:var(--navy);border-top:4px solid var(--orange);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.title{font-family:var(--display);font-weight:900;font-size:14px;line-height:1.2;color:var(--white)}
+.title::before{content:"\2726 ";color:var(--orange)}
 .top{display:flex;align-items:center;gap:10px;min-width:0}
 .num{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;font-variant-numeric:tabular-nums;color:var(--white)}
 .lbl{font-size:13px;font-weight:700;line-height:1.2}
 .date{font-size:11px;color:var(--celeste);text-transform:capitalize;line-height:1.3}
-.names{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;overflow-y:auto;min-height:0;flex:1}
+.names{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;overflow-y:auto;max-height:84px}
 .chip{background:var(--white);color:var(--navy);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;line-height:1.3;max-width:100%;overflow-wrap:anywhere}
 .none{font-size:13px;color:var(--celeste);margin:0;padding-top:4px}
+.info{display:flex;flex-direction:column;gap:6px;max-height:110px;overflow-y:auto}
+.info:empty{display:none}
+.tarjeta{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 8px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.tarjeta strong{display:block;font-size:13px;margin-bottom:2px}
+.ln{color:var(--celeste)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="box">
+  <div class="title">En PDC celebramos juntos la navidad</div>
   <div class="top">
     <span class="num" id="n">0</span>
     <div>
@@ -37,6 +45,7 @@ html,body{margin:0;height:100%;background:transparent;font-family:var(--body);co
     </div>
   </div>
   <div class="names" id="names"></div>
+  <div class="info" id="info"></div>
 </div>
 
 <script>
@@ -66,6 +75,13 @@ function render() {
   const cont = $('names'); cont.textContent = '';
   if (!hoy.length) cont.append(el('p', 'none', 'Ningún equipo fuera hoy.'));
   hoy.forEach(e => cont.append(el('span', 'chip', e.equipo)));
+  const info = $('info'); info.textContent = '';
+  hoy.forEach(e => {
+    const t = el('div', 'tarjeta');
+    t.append(el('strong', '', e.equipo));
+    ['aviso', 'recomendacion', 'contacto'].forEach(k => { if (e[k]) t.append(el('div', 'ln', e[k])); });
+    info.append(t);
+  });
 }
 
 // Mantiene "hoy" al día si la página queda abierta de un día para otro.
